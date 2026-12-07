@@ -35,29 +35,44 @@ const previous = document.querySelector("#prev");
 const next = document.querySelector("#next");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let activeIndex = 0;
+let selectedTurn = 0;
+let position = 0;
 let returnCard;
 let drag;
 let suppressClick = false;
-let wrapAnimation;
+let motionFrame;
 
 function wrapIndex(index) {
-  return (index + cards.length) % cards.length;
+  return ((index % cards.length) + cards.length) % cards.length;
 }
 
-function selectCard(index) {
-  const selected = wrapIndex(index);
-  if (selected === activeIndex) return;
+function renderOrbit(turn) {
+  position = turn;
+  cards.forEach((card, index) => {
+    const slot = wrapIndex(index - turn + 1) - 1;
+    const front = slot <= 1;
+    const angle = front ? slot * Math.PI / 2 : (slot - 1) * Math.PI / (cards.length - 2);
+    const arc = front ? 0 : Math.sin(angle);
+    const offset = front ? Math.sin(angle) : Math.cos(angle);
+    const depth = front ? Math.abs(slot) : 1 + .26 * arc;
+    card.style.setProperty("--offset", offset);
+    card.style.setProperty("--arc", arc);
+    card.style.setProperty("--depth", depth);
+    card.style.setProperty("--caption-detail", Math.max(0, 1 - depth * 2.4));
+    card.style.setProperty("--layer", front ? 2 + Math.round(100 * (1 - depth)) : 1);
+  });
+}
 
-  const direction = selected === wrapIndex(activeIndex + 1) ? 1 : -1;
-  const wrappingCard = cards[wrapIndex(activeIndex - direction)];
+function setSelection(turn) {
+  const selected = wrapIndex(turn);
+  const previousSelection = wrapIndex(selectedTurn);
+  selectedTurn = turn;
+  if (selected === previousSelection) return;
   const slug = cards[selected].dataset.slug;
   const title = properties[slug].title;
-  activeIndex = selected;
 
   cards.forEach((card, cardIndex) => {
     const active = cardIndex === selected;
-    card.dataset.slot = active ? "0" : cardIndex === wrapIndex(selected - 1) ? "-1" : "1";
     if (active) {
       card.setAttribute("aria-current", "true");
     } else {
@@ -70,16 +85,40 @@ function selectCard(index) {
   viewProperty.href = `#alojamiento/${slug}`;
   viewProperty.setAttribute("aria-label", `Ver alojamiento: ${title}`);
   selectionStatus.textContent = `${title} seleccionado`;
+}
 
-  wrapAnimation?.cancel();
-  if (!reducedMotion.matches) {
-    wrapAnimation = wrappingCard.animate([
-      {opacity: 1},
-      {opacity: 0, offset: .19},
-      {opacity: 0, offset: .64},
-      {opacity: 1}
-    ], {duration: 320, easing: "ease-out"});
+function settleAt(turn, velocity = 0, immediate = false) {
+  cancelAnimationFrame(motionFrame);
+  setSelection(turn);
+  const start = position;
+  const distance = turn - start;
+  if (immediate || reducedMotion.matches || Math.abs(distance) < .001) {
+    renderOrbit(turn);
+    return;
   }
+
+  const duration = Math.min(420, 230 + Math.abs(distance) * 145);
+  const momentum = Math.max(0, Math.min(2.4, velocity * duration / distance));
+  const startedAt = performance.now();
+  function easeIntoPlace(now) {
+    const t = Math.min(1, (now - startedAt) / duration);
+    const progress = t * t * (3 - 2 * t) + momentum * t * (1 - t) ** 2;
+    renderOrbit(start + distance * progress);
+    if (t < 1) motionFrame = requestAnimationFrame(easeIntoPlace);
+  }
+  motionFrame = requestAnimationFrame(easeIntoPlace);
+}
+
+function turnForCard(index) {
+  const forward = wrapIndex(index - selectedTurn);
+  return selectedTurn + (forward <= cards.length / 2 ? forward : forward - cards.length);
+}
+
+function followFinger(event, gesture) {
+  const distance = event.clientX - gesture.x;
+  renderOrbit(gesture.origin - distance / gesture.pixelsPerTurn);
+  gesture.samples = gesture.samples.filter(sample => event.timeStamp - sample.time <= 90);
+  gesture.samples.push({turn: position, time: event.timeStamp});
 }
 
 function finishDrag(event) {
@@ -91,12 +130,18 @@ function finishDrag(event) {
 
   suppressClick = true;
   delete track.dataset.dragging;
-  track.style.removeProperty("--drag");
 
-  if (event.type === "pointerup") {
-    const distance = event.clientX - gesture.x;
-    if (Math.abs(distance) >= 36) selectCard(activeIndex + (distance < 0 ? 1 : -1));
+  if (event.type !== "pointerup") {
+    settleAt(Math.round(position));
+    return;
   }
+
+  followFinger(event, gesture);
+  const first = gesture.samples[0];
+  const elapsed = event.timeStamp - first.time;
+  const velocity = elapsed > 0 ? (position - first.turn) / elapsed : 0;
+  const glide = reducedMotion.matches ? 0 : Math.max(-.46, Math.min(.46, velocity * 130));
+  settleAt(Math.round(position + glide), velocity);
 }
 
 function renderPage() {
@@ -130,17 +175,17 @@ function renderPage() {
   document.title = "Isla Serena · Alojamientos";
   if (wasInDetail) {
     window.scrollTo(0, 0);
-    selectCard(cards.indexOf(returnCard));
+    settleAt(turnForCard(cards.indexOf(returnCard)), 0, true);
     returnCard?.focus({preventScroll: true});
   }
 }
 
 cards.forEach((card, index) => {
   card.addEventListener("click", () => {
-    if (index === activeIndex) {
+    if (index === wrapIndex(selectedTurn)) {
       window.location.hash = viewProperty.hash;
     } else {
-      selectCard(index);
+      settleAt(turnForCard(index));
     }
   });
 });
@@ -148,7 +193,7 @@ cards.forEach((card, index) => {
 track.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
   suppressClick = false;
-  drag = {id: event.pointerId, x: event.clientX, y: event.clientY, engaged: false};
+  drag = {id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, engaged: false};
 });
 
 track.addEventListener("pointermove", event => {
@@ -161,13 +206,16 @@ track.addEventListener("pointermove", event => {
       return;
     }
     if (Math.abs(distance) < 8) return;
+    cancelAnimationFrame(motionFrame);
     drag.engaged = true;
+    drag.origin = position;
+    drag.pixelsPerTurn = track.clientWidth * .56;
+    drag.samples = [{turn: position, time: drag.time}];
     track.dataset.dragging = "";
     track.setPointerCapture(event.pointerId);
   }
 
-  const offset = Math.max(-118, Math.min(118, distance * .62));
-  track.style.setProperty("--drag", `${offset}px`);
+  followFinger(event, drag);
 });
 
 track.addEventListener("pointerup", finishDrag);
@@ -184,11 +232,11 @@ track.addEventListener("click", event => {
 track.addEventListener("keydown", event => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();
-  selectCard(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
-  cards[activeIndex].focus({preventScroll: true});
+  settleAt(selectedTurn + (event.key === "ArrowRight" ? 1 : -1));
+  cards[wrapIndex(selectedTurn)].focus({preventScroll: true});
 });
 
-previous.addEventListener("click", () => selectCard(activeIndex - 1));
-next.addEventListener("click", () => selectCard(activeIndex + 1));
+previous.addEventListener("click", () => settleAt(selectedTurn - 1));
+next.addEventListener("click", () => settleAt(selectedTurn + 1));
 window.addEventListener("hashchange", renderPage);
 renderPage();
