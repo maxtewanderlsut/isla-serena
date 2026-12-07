@@ -41,6 +41,8 @@ let returnCard;
 let drag;
 let suppressClick = false;
 let motionFrame;
+let wheelGesture;
+let wheelEnd;
 
 function wrapIndex(index) {
   return ((index % cards.length) + cards.length) % cards.length;
@@ -88,6 +90,8 @@ function setSelection(turn) {
 }
 
 function settleAt(turn, velocity = 0, immediate = false) {
+  clearTimeout(wheelEnd);
+  wheelGesture = undefined;
   cancelAnimationFrame(motionFrame);
   setSelection(turn);
   const start = position;
@@ -121,6 +125,16 @@ function followFinger(event, gesture) {
   gesture.samples.push({turn: position, time: event.timeStamp});
 }
 
+function snapTarget(origin, glide = 0) {
+  const anchor = Math.round(origin);
+  const nearest = Math.round(position + glide);
+  const travel = position - anchor;
+  if (nearest === anchor && Math.abs(origin - anchor) < .08 && Math.abs(travel) >= .16) {
+    return anchor + Math.sign(travel);
+  }
+  return nearest;
+}
+
 function finishDrag(event) {
   if (event.pointerId !== drag?.id) return;
 
@@ -140,8 +154,9 @@ function finishDrag(event) {
   const first = gesture.samples[0];
   const elapsed = event.timeStamp - first.time;
   const velocity = elapsed > 0 ? (position - first.turn) / elapsed : 0;
-  const glide = reducedMotion.matches ? 0 : Math.max(-.46, Math.min(.46, velocity * 130));
-  settleAt(Math.round(position + glide), velocity);
+  const intentional = Math.abs(position - gesture.origin) >= .10;
+  const glide = intentional && !reducedMotion.matches ? Math.max(-.40, Math.min(.40, velocity * 130)) : 0;
+  settleAt(snapTarget(gesture.origin, glide), velocity);
 }
 
 function renderPage() {
@@ -192,6 +207,7 @@ cards.forEach((card, index) => {
 
 track.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
+  if (wheelGesture) settleAt(snapTarget(wheelGesture.origin));
   suppressClick = false;
   drag = {id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, engaged: false};
 });
@@ -220,7 +236,25 @@ track.addEventListener("pointermove", event => {
 
 track.addEventListener("pointerup", finishDrag);
 track.addEventListener("pointercancel", finishDrag);
-track.addEventListener("lostpointercapture", finishDrag);
+track.addEventListener("lostpointercapture", event => {
+  // On touch, capture moves from the original card to the track.
+  if (event.target === track) finishDrag(event);
+});
+
+track.addEventListener("wheel", event => {
+  if (event.ctrlKey || drag?.engaged || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  if (!wheelGesture) {
+    cancelAnimationFrame(motionFrame);
+    wheelGesture = {origin: position, distance: 0};
+  }
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+  wheelGesture.distance += event.deltaX * unit;
+  const turns = wheelGesture.distance / (track.clientWidth * .56);
+  renderOrbit(wheelGesture.origin + Math.max(-1, Math.min(1, turns)));
+  clearTimeout(wheelEnd);
+  wheelEnd = setTimeout(() => settleAt(snapTarget(wheelGesture.origin)), 110);
+}, {passive: false});
 
 track.addEventListener("click", event => {
   if (suppressClick && event.detail !== 0) {
