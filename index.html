@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Vista previa de Isla Serena, un catálogo de alojamientos vacacionales en Gran Canaria.">
+  <title>Isla Serena · Alojamientos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Isla Serena, portada">
+      <span class="sun" aria-hidden="true"></span>
+      <span>isla serena<span class="brand-period">.</span></span>
+    </a>
+    <span class="island">Gran Canaria</span>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="home" class="home" aria-labelledby="home-title">
+      <div class="intro">
+        <p class="label">Alojamientos vacacionales</p>
+        <h1 id="home-title">Encuentra tu <em>refugio.</em></h1>
+        <p class="intro-note">Desliza a izquierda o derecha para elegir.</p>
+      </div>
+      <div class="collection">
+        <div class="track" id="track" role="group" aria-label="Selector de alojamientos">
+          <button type="button" class="card villa" data-slug="villa-la-calma" data-slot="0" aria-current="true" aria-label="Ver ficha de Villa La Calma">
+            <img src="assets/villa-la-calma.jpg" width="1000" height="1250" fetchpriority="high" alt="">
+            <span class="card-text">
+              <span class="card-place">Villa · Tauro</span>
+              <span class="card-name">Villa La Calma</span>
+            </span>
+          </button>
+          <button type="button" class="card mar" data-slug="terraza-del-mar" data-slot="1" aria-label="Seleccionar Terraza del Mar">
+            <img src="assets/terraza-del-mar.jpg" width="1000" height="1250" alt="">
+            <span class="card-text">
+              <span class="card-place">Apartamento · Puerto de Mogán</span>
+              <span class="card-name">Terraza del Mar</span>
+            </span>
+          </button>
+          <button type="button" class="card arena" data-slug="casa-arena" data-slot="-1" aria-label="Seleccionar Casa Arena">
+            <img src="assets/casa-arena.jpg" width="1000" height="1250" alt="">
+            <span class="card-text">
+              <span class="card-place">Apartamento · Maspalomas</span>
+              <span class="card-name">Casa Arena</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="selection-controls">
+          <button type="button" id="prev" aria-label="Alojamiento anterior"><span class="chevron left" aria-hidden="true"></span></button>
+          <a class="primary" id="view-property" href="#alojamiento/villa-la-calma" aria-label="Ver alojamiento: Villa La Calma">Ver alojamiento</a>
+          <button type="button" id="next" aria-label="Alojamiento siguiente"><span class="chevron" aria-hidden="true"></span></button>
+        </div>
+        <p class="sr-only" id="selection-status" role="status">Villa La Calma seleccionado</p>
+      </div>
+    </section>
+
+    <section class="detail" id="detail" aria-labelledby="detail-title" hidden>
+      <a class="back" href="#"><span class="chevron left" aria-hidden="true"></span> Alojamientos</a>
+      <article class="property">
+        <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
+        <div class="property-copy">
+          <p class="label" id="detail-place"></p>
+          <h1 id="detail-title" tabindex="-1"></h1>
+          <p class="description" id="detail-description"></p>
+          <h2>El espacio</h2>
+          <ul class="features" id="detail-features"></ul>
+          <p class="detail-note">Ficha de muestra. Las características ilustran cómo se presentará cada alojamiento.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo · Alojamientos y fotografías de muestra</footer>
+</body>
+</html>
