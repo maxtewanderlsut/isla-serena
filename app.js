@@ -34,6 +34,7 @@ const selectionStatus = document.querySelector("#selection-status");
 const previous = document.querySelector("#prev");
 const next = document.querySelector("#next");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const brandName = "Alojamientos Ohasis";
 
 let selectedTurn = 0;
 let position = 0;
@@ -41,6 +42,7 @@ let returnCard;
 let drag;
 let suppressClick = false;
 let motionFrame;
+let cueFrame;
 let wheelGesture;
 let wheelEnd;
 
@@ -63,6 +65,35 @@ function renderOrbit(turn) {
     card.style.setProperty("--caption-detail", Math.max(0, 1 - depth * 2.4));
     card.style.setProperty("--layer", front ? 2 + Math.round(100 * (1 - depth)) : 1);
   });
+}
+
+function showSwipeCue() {
+  if (home.hidden || reducedMotion.matches) return;
+
+  const startsAt = performance.now() + 260;
+  const duration = 690;
+  function bounceRight(now) {
+    const progress = Math.min(1, (now - startsAt) / duration);
+    if (progress >= 1) {
+      cueFrame = undefined;
+      renderOrbit(selectedTurn);
+      return;
+    }
+
+    if (progress > 0) {
+      const shift = .105 * Math.sin(Math.PI * progress) ** 2;
+      renderOrbit(selectedTurn - shift);
+    }
+    cueFrame = requestAnimationFrame(bounceRight);
+  }
+  cueFrame = requestAnimationFrame(bounceRight);
+}
+
+function cancelSwipeCue() {
+  if (cueFrame === undefined) return;
+  cancelAnimationFrame(cueFrame);
+  cueFrame = undefined;
+  renderOrbit(selectedTurn);
 }
 
 function setSelection(turn) {
@@ -90,6 +121,7 @@ function setSelection(turn) {
 }
 
 function settleAt(turn, velocity = 0, immediate = false) {
+  cancelSwipeCue();
   clearTimeout(wheelEnd);
   wheelGesture = undefined;
   cancelAnimationFrame(motionFrame);
@@ -165,6 +197,7 @@ function renderPage() {
   const property = Object.hasOwn(properties, slug) ? properties[slug] : undefined;
 
   if (property) {
+    cancelSwipeCue();
     home.hidden = true;
     detail.hidden = false;
     detailTitle.textContent = property.title;
@@ -178,7 +211,7 @@ function renderPage() {
       item.textContent = feature;
       return item;
     }));
-    document.title = `${property.title} · Isla Serena`;
+    document.title = `${property.title} · ${brandName}`;
     window.scrollTo(0, 0);
     detailTitle.focus({preventScroll: true});
     return;
@@ -187,7 +220,7 @@ function renderPage() {
   const wasInDetail = !detail.hidden;
   detail.hidden = true;
   home.hidden = false;
-  document.title = "Isla Serena · Alojamientos";
+  document.title = brandName;
   if (wasInDetail) {
     window.scrollTo(0, 0);
     settleAt(turnForCard(cards.indexOf(returnCard)), 0, true);
@@ -207,6 +240,7 @@ cards.forEach((card, index) => {
 
 track.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
+  cancelSwipeCue();
   if (wheelGesture) settleAt(snapTarget(wheelGesture.origin));
   suppressClick = false;
   drag = {id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, engaged: false};
@@ -244,6 +278,7 @@ track.addEventListener("lostpointercapture", event => {
 track.addEventListener("wheel", event => {
   if (event.ctrlKey || drag?.engaged || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
   event.preventDefault();
+  cancelSwipeCue();
   if (!wheelGesture) {
     cancelAnimationFrame(motionFrame);
     wheelGesture = {origin: position, distance: 0};
@@ -274,3 +309,4 @@ previous.addEventListener("click", () => settleAt(selectedTurn - 1));
 next.addEventListener("click", () => settleAt(selectedTurn + 1));
 window.addEventListener("hashchange", renderPage);
 renderPage();
+showSwipeCue();

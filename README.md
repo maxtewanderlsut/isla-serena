@@ -1,2 +1,2 @@
-# isla-serena
-Boceto web móvil de Isla Serena, con selector de alojamientos vacacionales.
+# Alojamientos Ohasis
+Boceto web móvil con selector de alojamientos vacacionales.
