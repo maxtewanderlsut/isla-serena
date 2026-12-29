@@ -308,12 +308,12 @@ const properties = {
     "booking": "https://www.airbnb.es/rooms/1289728722092806877",
     "note": "Extras: climatización de piscina, 35 €/día; uso de parrilla, 45 €/día. Registro turístico: VV-35-1-0024035. Consultar condiciones, precio y disponibilidad en Airbnb. El anuncio indica que no dispone de detectores de humo ni de monóxido de carbono."
   },
-  "terraza-del-mar": {
-    place: "Apartamento · Puerto de Mogán",
-    title: "Terraza del Mar",
-    description: "Un apartamento junto al Atlántico, con una terraza a la sombra de la buganvilla para desayunar mirando al mar.",
-    features: ["Terraza con vistas al mar", "Zona de estar interior", "Comedor al aire libre"],
-    alt: "Terraza con buganvillas y vistas al Atlántico desde el salón"
+  "atico-vecindario": {
+    place: "Ático · Vecindario, Gran Canaria",
+    title: "Moderno Ático en el Centro de Vecindario",
+    description: "Disfruta de una experiencia muy confortable en este céntrico, luminoso y moderno alojamiento con ascensor y todas las comodidades.\nMuy céntrico, a 150 metros de la avenida principal de la ciudad, a 15 min caminando del Centro Comercial más grande de la ciudad.\nCocina totalmente amueblada con isla, nevera, congelador, lavavajillas, horno, vitro, cafetera, etc.\nSalón con television, y escritorio de estudio.\nCuarto de lavado con lavadora y secadora.\nTerraza con barbacoa.\nInternet por fibra.",
+    features: [],
+    alt: ""
   }
 };
 
@@ -322,6 +322,8 @@ const detail = document.querySelector("#detail");
 const detailTitle = document.querySelector("#detail-title");
 const detailImage = document.querySelector("#detail-image");
 const detailFeatures = document.querySelector("#detail-features");
+const featuresTitle = document.querySelector("#features-title");
+const detailPlaceholder = document.querySelector("#detail-placeholder");
 const photoStrip = document.querySelector("#photo-strip");
 const photoOpen = document.querySelector("#photo-open");
 const photoOpenLabel = document.querySelector("#photo-open-label");
@@ -559,9 +561,14 @@ function renderPage() {
     document.querySelector("#detail-place").textContent = property.place;
     document.querySelector("#detail-description").textContent = property.description;
     returnCard = cards.find(card => card.dataset.slug === slug);
-    detailImage.src = returnCard.querySelector("img").src;
+    const cover = returnCard.querySelector("img");
+    photoOpen.hidden = !cover;
+    detailPlaceholder.hidden = !!cover;
+    if (cover) detailImage.src = cover.src;
+    else detailImage.removeAttribute("src");
     detailImage.alt = property.alt;
-    detailNote.textContent = property.note || "Ficha de muestra. Las características ilustran cómo se presentará cada alojamiento.";
+    detailNote.textContent = property.note || "";
+    detailNote.hidden = !property.note;
     bookingLink.hidden = !property.booking;
     bookingLink.href = property.booking || "#";
     galleryPhotos = property.photos || [];
@@ -585,6 +592,8 @@ function renderPage() {
       });
       selectPhoto(0);
     }
+    featuresTitle.hidden = !property.features.length;
+    detailFeatures.hidden = !property.features.length;
     detailFeatures.replaceChildren(...property.features.map(feature => {
       const item = document.createElement("li");
       item.textContent = feature;

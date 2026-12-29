@@ -7,8 +7,8 @@
   <meta name="description" content="Vista previa de Alojamientos Ohasis, un catálogo de alojamientos vacacionales en Gran Canaria.">
   <title>Alojamientos Ohasis</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=8">
-  <script src="app.js?v=8" defer></script>
+  <link rel="stylesheet" href="app.css?v=9">
+  <script src="app.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -35,11 +35,11 @@
               <span class="card-place">Villa · Motor Grande</span>
             </span>
           </button>
-          <button type="button" class="card mar" data-slug="terraza-del-mar" data-slot="1" aria-label="Seleccionar Terraza del Mar">
-            <span class="card-photo"><img src="assets/terraza-del-mar.jpg" width="1000" height="1250" alt=""></span>
+          <button type="button" class="card attic" data-slug="atico-vecindario" data-slot="1" aria-label="Seleccionar Moderno Ático en el Centro de Vecindario">
+            <span class="card-photo photo-placeholder"><span>Fotografías próximamente</span></span>
             <span class="card-caption">
-              <span class="card-name">Terraza del Mar</span>
-              <span class="card-place">Apartamento · Puerto de Mogán</span>
+              <span class="card-name">Moderno Ático en el Centro de Vecindario</span>
+              <span class="card-place">Ático · Vecindario</span>
             </span>
           </button>
         </div>
@@ -61,13 +61,14 @@
             <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
             <span class="photo-open-label" id="photo-open-label" hidden>Ver foto completa</span>
           </button>
+          <div class="detail-placeholder photo-placeholder" id="detail-placeholder" hidden><span>Fotografías próximamente</span></div>
           <div class="photo-strip" id="photo-strip" role="group" aria-label="Galería de fotografías" hidden></div>
         </div>
         <div class="property-copy">
           <p class="label" id="detail-place"></p>
           <h1 id="detail-title" tabindex="-1"></h1>
           <p class="description" id="detail-description"></p>
-          <h2>El espacio</h2>
+          <h2 id="features-title">El espacio</h2>
           <ul class="features" id="detail-features"></ul>
           <p class="detail-note" id="detail-note"></p>
           <a class="primary booking-link" id="booking-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Consultar disponibilidad en Airbnb</a>
@@ -90,6 +91,6 @@
       <p class="viewer-caption" id="viewer-caption"></p>
     </div>
   </dialog>
-  <footer class="footer">Vista previa · El segundo alojamiento sigue siendo de muestra.</footer>
+  <footer class="footer">Alojamientos Ohasis · Gran Canaria</footer>
 </body>
 </html>
