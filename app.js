@@ -12,13 +12,6 @@ const properties = {
     description: "Un apartamento junto al Atlántico, con una terraza a la sombra de la buganvilla para desayunar mirando al mar.",
     features: ["Terraza con vistas al mar", "Zona de estar interior", "Comedor al aire libre"],
     alt: "Terraza con buganvillas y vistas al Atlántico desde el salón"
-  },
-  "casa-arena": {
-    place: "Apartamento · Maspalomas",
-    title: "Casa Arena",
-    description: "Un apartamento luminoso con materiales naturales y un salón que se abre a un jardín de palmeras.",
-    features: ["Salón abierto al jardín", "Zona de estar exterior", "Espacios interiores luminosos"],
-    alt: "Salón luminoso con ventanales abiertos hacia un jardín de palmeras"
   }
 };
 
@@ -53,17 +46,18 @@ function wrapIndex(index) {
 function renderOrbit(turn) {
   position = turn;
   cards.forEach((card, index) => {
-    const slot = wrapIndex(index - turn + 1) - 1;
-    const front = slot <= 1;
-    const angle = front ? slot * Math.PI / 2 : (slot - 1) * Math.PI / (cards.length - 2);
-    const arc = front ? 0 : Math.sin(angle);
-    const offset = front ? Math.sin(angle) : Math.cos(angle);
-    const depth = front ? Math.abs(slot) : 1 + .26 * arc;
+    // A continuous two-card orbit: one front card and one visible side card.
+    // The rear path bends upward so the cards can swap in either direction.
+    const angle = (index - turn) * Math.PI;
+    const wave = Math.sin(angle);
+    const depth = (1 - Math.cos(angle)) / 2;
+    const offset = depth + wave * (1 - depth);
+    const arc = .40 * Math.max(0, -wave);
     card.style.setProperty("--offset", offset);
     card.style.setProperty("--arc", arc);
     card.style.setProperty("--depth", depth);
     card.style.setProperty("--caption-detail", Math.max(0, 1 - depth * 2.4));
-    card.style.setProperty("--layer", front ? 2 + Math.round(100 * (1 - depth)) : 1);
+    card.style.setProperty("--layer", 2 + Math.round(100 * (1 - depth)));
   });
 }
 
@@ -308,5 +302,6 @@ track.addEventListener("keydown", event => {
 previous.addEventListener("click", () => settleAt(selectedTurn - 1));
 next.addEventListener("click", () => settleAt(selectedTurn + 1));
 window.addEventListener("hashchange", renderPage);
+renderOrbit(selectedTurn);
 renderPage();
 showSwipeCue();
