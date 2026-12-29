@@ -7,8 +7,8 @@
   <meta name="description" content="Vista previa de Alojamientos Ohasis, un catálogo de alojamientos vacacionales en Gran Canaria.">
   <title>Alojamientos Ohasis</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="app.css?v=7">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -29,7 +29,7 @@
       <div class="collection">
         <div class="track" id="track" role="group" aria-label="Selector de alojamientos">
           <button type="button" class="card villa" data-slug="villa-ohasis" data-slot="0" aria-current="true" aria-label="Ver ficha de Villa Ohasis">
-            <span class="card-photo"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c71d2e6-135d-4975-9a44-19cdb08fdf36.jpeg?im_w=960" width="1000" height="1250" fetchpriority="high" alt=""></span>
+            <span class="card-photo"><img src="assets/villa-ohasis/01.jpeg" width="1200" height="1332" fetchpriority="high" alt=""></span>
             <span class="card-caption">
               <span class="card-name">Villa Ohasis</span>
               <span class="card-place">Villa · Motor Grande</span>
@@ -57,7 +57,10 @@
       <a class="back" href="#"><span class="chevron left" aria-hidden="true"></span> Alojamientos</a>
       <article class="property">
         <div class="property-media">
-          <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
+          <button class="photo-open" id="photo-open" type="button" aria-label="Abrir fotografía completa" disabled>
+            <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
+            <span class="photo-open-label" id="photo-open-label" hidden>Ver foto completa</span>
+          </button>
           <div class="photo-strip" id="photo-strip" role="group" aria-label="Galería de fotografías" hidden></div>
         </div>
         <div class="property-copy">
@@ -73,6 +76,20 @@
     </section>
   </main>
 
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Galería de fotografías de Villa Ohasis">
+    <div class="viewer-layout">
+      <header class="viewer-header">
+        <span id="viewer-counter" aria-live="polite"></span>
+        <button class="viewer-close" id="viewer-close" type="button" aria-label="Cerrar galería" autofocus>×</button>
+      </header>
+      <div class="viewer-stage">
+        <button class="viewer-arrow viewer-prev" id="viewer-prev" type="button" aria-label="Foto anterior">‹</button>
+        <img id="viewer-image" alt="" draggable="false">
+        <button class="viewer-arrow viewer-next" id="viewer-next" type="button" aria-label="Foto siguiente">›</button>
+      </div>
+      <p class="viewer-caption" id="viewer-caption"></p>
+    </div>
+  </dialog>
   <footer class="footer">Vista previa · El segundo alojamiento sigue siendo de muestra.</footer>
 </body>
 </html>

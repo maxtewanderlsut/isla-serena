@@ -208,10 +208,31 @@ h1 em { color: var(--accent); font-weight: inherit; }
 
 /* Villa Ohasis: a compact, responsive photo gallery. */
 .property-media { min-width: 0; align-self: start; }
-.property-media:has(.photo-strip:not([hidden])) .detail-image { aspect-ratio: 4 / 3; object-fit: cover; }
+.property-media:has(.photo-strip:not([hidden])) .detail-image { aspect-ratio: 4 / 3; object-fit: contain; background: #e8e8df; }
 .photo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 9px 3px 6px; scroll-snap-type: x proximity; }
 .photo-strip button { flex: 0 0 76px; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 10px; background: transparent; overflow: hidden; cursor: pointer; scroll-snap-align: start; }
 .photo-strip button[aria-pressed="true"] { border-color: var(--accent); }
 .photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 7px; }
 .booking-link { margin-top: 20px; width: fit-content; }
 @media (min-width: 650px) { .property-media { position: sticky; top: 24px; } .photo-strip button { flex-basis: 100px; } }
+
+.photo-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: initial; border-radius: 24px; cursor: zoom-in; }
+.photo-open:disabled { cursor: default; }
+.photo-open-label { position: absolute; bottom: 12px; right: 12px; border-radius: 20px; padding: 9px 13px; font-size: .78rem; font-weight: 650; color: white; background: rgb(26 36 29 / .86); }
+body.viewer-open { overflow: hidden; }
+.photo-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: 0; color: white; background: #151817; overflow: hidden; }
+.photo-viewer::backdrop { background: #151817; }
+.viewer-layout { height: 100%; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.viewer-header { display: flex; align-items: center; justify-content: space-between; padding-inline: 8px; min-height: 48px; }
+#viewer-counter { font-size: .88rem; font-variant-numeric: tabular-nums; }
+.viewer-close, .viewer-arrow { display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .25); width: 44px; height: 44px; border-radius: 50%; color: white; background: rgb(30 34 31 / .8); cursor: pointer; font-size: 30px; line-height: 1; padding: 0 0 4px; }
+.viewer-stage { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; min-height: 0; }
+#viewer-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; user-select: none; }
+.viewer-caption { text-align: center; min-height: 22px; margin: 0; color: #e3e3de; font-size: .88rem; }
+@media (max-width: 600px) {
+  .viewer-stage { position: relative; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+  .viewer-stage img { grid-area: 1 / 1; }
+  .viewer-arrow { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); }
+  .viewer-prev { left: 2px; }
+  .viewer-next { right: 2px; }
+}

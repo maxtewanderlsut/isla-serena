@@ -17,51 +17,51 @@ const properties = {
     "alt": "Villa Ohasis y su piscina al anochecer",
     "photos": [
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c71d2e6-135d-4975-9a44-19cdb08fdf36.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/01.jpeg",
         "alt": "Villa Ohasis y su piscina al anochecer"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/d3096cdb-9ef2-438b-8327-93abcc38f0a9.jpeg?im_w=720",
+        "src": "assets/villa-ohasis/02.jpeg",
         "alt": "Piscina y porche exterior"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/e002f831-9660-4423-b1ca-ad22f7118c12.jpeg?im_w=720",
+        "src": "assets/villa-ohasis/03.jpeg",
         "alt": "Salón de la villa"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1289728722092806877/original/4fdb166b-b4b5-427e-a945-23ddd0d722db.png?im_w=720",
+        "src": "assets/villa-ohasis/04.jpeg",
         "alt": "Salón exterior con pérgola"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/b6f8c8ff-7df8-4a63-9ba0-e16b7de06903.jpeg?im_w=720",
+        "src": "assets/villa-ohasis/05.jpeg",
         "alt": "Exterior de la villa al atardecer"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c04c65b-2af5-4fd5-8563-4ad52151f90e.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/06.jpeg",
         "alt": "Cocina equipada"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/3200b0b6-fb0d-4c9f-8327-de726d1ba527.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/07.jpeg",
         "alt": "Dormitorio con cama doble"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/a857921f-27e3-47c2-aefd-78dca5d6f12e.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/08.jpeg",
         "alt": "Dormitorio en suite"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/65b07ffd-ecd8-47f3-8baf-32f5a71a7ccb.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/09.jpeg",
         "alt": "Dormitorio con dos camas individuales"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289722356005027269/original/d0f6a64e-cd2d-4987-93fa-3c5460a0dfa3.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/10.jpeg",
         "alt": "Baño de la villa"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/418259d0-9c72-4cb0-973a-e6162b9cff94.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/11.jpeg",
         "alt": "Terraza"
       },
       {
-        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/cdb8bfa8-22e6-4014-bb3a-b50def7afe33.jpeg?im_w=960",
+        "src": "assets/villa-ohasis/12.jpeg",
         "alt": "Piscina y terraza"
       }
     ],
@@ -83,6 +83,61 @@ const detailTitle = document.querySelector("#detail-title");
 const detailImage = document.querySelector("#detail-image");
 const detailFeatures = document.querySelector("#detail-features");
 const photoStrip = document.querySelector("#photo-strip");
+const photoOpen = document.querySelector("#photo-open");
+const photoOpenLabel = document.querySelector("#photo-open-label");
+const photoViewer = document.querySelector("#photo-viewer");
+const viewerImage = document.querySelector("#viewer-image");
+const viewerCounter = document.querySelector("#viewer-counter");
+const viewerCaption = document.querySelector("#viewer-caption");
+let galleryPhotos = [];
+let galleryIndex = 0;
+let viewerTouch;
+function selectPhoto(index) {
+  if (!galleryPhotos.length) return;
+  galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+  const photo = galleryPhotos[galleryIndex];
+  detailImage.src = photo.src;
+  detailImage.alt = photo.alt;
+  photoOpen.setAttribute("aria-label", "Abrir foto completa: " + photo.alt);
+  [...photoStrip.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === galleryIndex)));
+  if (photoViewer.open) {
+    viewerImage.src = photo.src;
+    viewerImage.alt = photo.alt;
+    viewerCounter.textContent = (galleryIndex + 1) + " / " + galleryPhotos.length;
+    viewerCaption.textContent = photo.alt;
+  }
+}
+function openViewer() {
+  if (!galleryPhotos.length || photoViewer.open) return;
+  photoViewer.showModal();
+  document.body.classList.add("viewer-open");
+  selectPhoto(galleryIndex);
+}
+photoOpen.addEventListener("click", openViewer);
+document.querySelector("#viewer-close").addEventListener("click", () => photoViewer.close());
+document.querySelector("#viewer-prev").addEventListener("click", () => selectPhoto(galleryIndex - 1));
+document.querySelector("#viewer-next").addEventListener("click", () => selectPhoto(galleryIndex + 1));
+photoViewer.addEventListener("close", () => {
+  document.body.classList.remove("viewer-open");
+  viewerTouch = undefined;
+});
+photoViewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    selectPhoto(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+viewerImage.addEventListener("pointerdown", event => {
+  if (event.pointerType === "touch" && event.isPrimary) viewerTouch = {id:event.pointerId, x:event.clientX, y:event.clientY};
+});
+viewerImage.addEventListener("pointerup", event => {
+  if (viewerTouch?.id !== event.pointerId) return;
+  const dx = event.clientX - viewerTouch.x;
+  const dy = event.clientY - viewerTouch.y;
+  viewerTouch = undefined;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) selectPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+});
+viewerImage.addEventListener("pointercancel", () => { viewerTouch = undefined; });
 const detailNote = document.querySelector("#detail-note");
 const bookingLink = document.querySelector("#booking-link");
 const track = document.querySelector("#track");
@@ -251,6 +306,7 @@ function finishDrag(event) {
 }
 
 function renderPage() {
+  if (photoViewer.open) photoViewer.close();
   const match = /^#alojamiento\/([a-z-]+)$/.exec(window.location.hash);
   const slug = match?.[1];
   const property = Object.hasOwn(properties, slug) ? properties[slug] : undefined;
@@ -268,21 +324,19 @@ function renderPage() {
     detailNote.textContent = property.note || "Ficha de muestra. Las características ilustran cómo se presentará cada alojamiento.";
     bookingLink.hidden = !property.booking;
     bookingLink.href = property.booking || "#";
-    photoStrip.hidden = !property.photos?.length;
+    galleryPhotos = property.photos || [];
+    galleryIndex = 0;
+    photoStrip.hidden = !galleryPhotos.length;
+    photoOpen.disabled = !galleryPhotos.length;
+    photoOpenLabel.hidden = !galleryPhotos.length;
     photoStrip.replaceChildren();
-    if (property.photos?.length) {
-      function selectPhoto(index) {
-        const photo = property.photos[index];
-        detailImage.src = photo.src;
-        detailImage.alt = photo.alt;
-        [...photoStrip.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-      }
-      property.photos.forEach((photo, index) => {
+    if (galleryPhotos.length) {
+      galleryPhotos.forEach((photo, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.setAttribute("aria-label", photo.alt);
         const image = document.createElement("img");
-        image.src = photo.src.replace(/im_w=\d+/, "im_w=320");
+        image.src = photo.src;
         image.alt = "";
         image.loading = "lazy";
         button.append(image);
