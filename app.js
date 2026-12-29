@@ -21,48 +21,288 @@ const properties = {
         "alt": "Villa Ohasis y su piscina al anochecer"
       },
       {
-        "src": "assets/villa-ohasis/02.jpeg",
-        "alt": "Piscina y porche exterior"
+        "src": "assets/villa-ohasis/album-001.jpeg",
+        "alt": "Imagen 1 de Salón"
       },
       {
-        "src": "assets/villa-ohasis/03.jpeg",
-        "alt": "Salón de la villa"
+        "src": "assets/villa-ohasis/album-002.jpeg",
+        "alt": "Imagen 2 de Salón"
       },
       {
         "src": "assets/villa-ohasis/04.jpeg",
-        "alt": "Salón exterior con pérgola"
+        "alt": "Imagen 3 de Salón"
       },
       {
-        "src": "assets/villa-ohasis/05.jpeg",
-        "alt": "Exterior de la villa al atardecer"
+        "src": "assets/villa-ohasis/album-004.jpeg",
+        "alt": "Imagen 4 de Salón"
+      },
+      {
+        "src": "assets/villa-ohasis/album-005.jpeg",
+        "alt": "Imagen 5 de Salón"
+      },
+      {
+        "src": "assets/villa-ohasis/album-006.jpeg",
+        "alt": "Imagen 6 de Salón"
+      },
+      {
+        "src": "assets/villa-ohasis/album-007.jpeg",
+        "alt": "Imagen 7 de Salón"
+      },
+      {
+        "src": "assets/villa-ohasis/album-008.jpeg",
+        "alt": "Cocina"
       },
       {
         "src": "assets/villa-ohasis/06.jpeg",
-        "alt": "Cocina equipada"
+        "alt": "Imagen 1 de Cocina completa"
+      },
+      {
+        "src": "assets/villa-ohasis/album-010.jpeg",
+        "alt": "Cocina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-011.jpeg",
+        "alt": "Imagen 3 de Cocina completa"
       },
       {
         "src": "assets/villa-ohasis/07.jpeg",
-        "alt": "Dormitorio con cama doble"
+        "alt": "Dormitorio 2"
+      },
+      {
+        "src": "assets/villa-ohasis/album-013.jpeg",
+        "alt": "Dormitorio suite"
       },
       {
         "src": "assets/villa-ohasis/08.jpeg",
-        "alt": "Dormitorio en suite"
+        "alt": "Dormitorio suite"
+      },
+      {
+        "src": "assets/villa-ohasis/album-015.jpeg",
+        "alt": "Dormitorio suite"
+      },
+      {
+        "src": "assets/villa-ohasis/album-016.jpeg",
+        "alt": "Imagen 4 de Dormitorio 2"
+      },
+      {
+        "src": "assets/villa-ohasis/album-017.jpeg",
+        "alt": "Dormitorio 3"
       },
       {
         "src": "assets/villa-ohasis/09.jpeg",
-        "alt": "Dormitorio con dos camas individuales"
+        "alt": "Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-019.jpeg",
+        "alt": "Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-020.jpeg",
+        "alt": "Imagen 4 de Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-021.jpeg",
+        "alt": "Imagen 5 de Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-022.jpeg",
+        "alt": "Imagen 6 de Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-023.jpeg",
+        "alt": "Imagen 7 de Dormitorio 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-024.jpeg",
+        "alt": "Imagen 8 de Dormitorio 3"
       },
       {
         "src": "assets/villa-ohasis/10.jpeg",
-        "alt": "Baño de la villa"
+        "alt": "Baño dormitorio 2 y 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-026.jpeg",
+        "alt": "Baño dormitorio 2 y 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-027.jpeg",
+        "alt": "Baño dormitorio suite"
+      },
+      {
+        "src": "assets/villa-ohasis/album-028.jpeg",
+        "alt": "Baño planta baja"
+      },
+      {
+        "src": "assets/villa-ohasis/album-029.jpeg",
+        "alt": "Imagen 2 de Baño completo 2"
+      },
+      {
+        "src": "assets/villa-ohasis/album-030.jpeg",
+        "alt": "Baño dentro de la habitación principal con bañera"
+      },
+      {
+        "src": "assets/villa-ohasis/album-031.jpeg",
+        "alt": "Baño dormitorio 2 y 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-032.jpeg",
+        "alt": "Imagen 2 de Baño completo 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-033.jpeg",
+        "alt": "Imagen 3 de Baño completo 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-035.jpeg",
+        "alt": "Imagen 2 de Patio trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-036.jpeg",
+        "alt": "Imagen 3 de Patio trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-037.jpeg",
+        "alt": "Imagen 4 de Patio trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-038.jpeg",
+        "alt": "Jardín en la parte trasera con vistas a las montañas, buen lugar para  leer, descansar, tomar el sol , relajarse…"
+      },
+      {
+        "src": "assets/villa-ohasis/album-039.jpeg",
+        "alt": "Imagen 6 de Patio trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-040.jpeg",
+        "alt": "Imagen 1 de Balcón"
       },
       {
         "src": "assets/villa-ohasis/11.jpeg",
-        "alt": "Terraza"
+        "alt": "Imagen 1 de Terraza"
+      },
+      {
+        "src": "assets/villa-ohasis/03.jpeg",
+        "alt": "Imagen 2 de Terraza"
+      },
+      {
+        "src": "assets/villa-ohasis/album-043.jpeg",
+        "alt": "Imagen 3 de Terraza"
+      },
+      {
+        "src": "assets/villa-ohasis/album-044.jpeg",
+        "alt": "Imagen 3 de Piscina"
       },
       {
         "src": "assets/villa-ohasis/12.jpeg",
-        "alt": "Piscina y terraza"
+        "alt": "Piscina - Terraza"
+      },
+      {
+        "src": "assets/villa-ohasis/album-046.jpeg",
+        "alt": "Piscina climatizada"
+      },
+      {
+        "src": "assets/villa-ohasis/05.jpeg",
+        "alt": "Imagen 4 de Piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/02.jpeg",
+        "alt": "Imagen 5 de Piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-049.jpeg",
+        "alt": "Terraza Piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-050.jpeg",
+        "alt": "Jardin trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-051.jpeg",
+        "alt": "Salón de exterior"
+      },
+      {
+        "src": "assets/villa-ohasis/album-052.jpeg",
+        "alt": "Terraza de piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-053.jpeg",
+        "alt": "Terraza de piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-054.jpeg",
+        "alt": "Terraza de piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-055.jpeg",
+        "alt": "Comedor"
+      },
+      {
+        "src": "assets/villa-ohasis/album-056.jpeg",
+        "alt": "Comedor"
+      },
+      {
+        "src": "assets/villa-ohasis/album-057.jpeg",
+        "alt": "Cocina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-058.jpeg",
+        "alt": "Cocina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-059.jpeg",
+        "alt": "Anfi Tauro Golf. A 500 m de la villa OHASIS"
+      },
+      {
+        "src": "assets/villa-ohasis/album-060.jpeg",
+        "alt": "Playa de Amadores. A 1,5 km de la villa OHASIS."
+      },
+      {
+        "src": "assets/villa-ohasis/album-061.jpeg",
+        "alt": "Baño dormitorio suite"
+      },
+      {
+        "src": "assets/villa-ohasis/album-062.jpeg",
+        "alt": "Baño dormitorio suite"
+      },
+      {
+        "src": "assets/villa-ohasis/album-063.jpeg",
+        "alt": "Baño dormitorio 2 y 3"
+      },
+      {
+        "src": "assets/villa-ohasis/album-064.jpeg",
+        "alt": "Jardin trasero"
+      },
+      {
+        "src": "assets/villa-ohasis/album-065.jpeg",
+        "alt": "Escalera"
+      },
+      {
+        "src": "assets/villa-ohasis/album-066.jpeg",
+        "alt": "Escalera distribuidor"
+      },
+      {
+        "src": "assets/villa-ohasis/album-067.jpeg",
+        "alt": "Anfi Tauro Golf. A 500 m de la villa OHASIS."
+      },
+      {
+        "src": "assets/villa-ohasis/album-068.jpeg",
+        "alt": "Entrada vivienda"
+      },
+      {
+        "src": "assets/villa-ohasis/album-069.jpeg",
+        "alt": "Terraza piscina"
+      },
+      {
+        "src": "assets/villa-ohasis/album-070.jpeg",
+        "alt": "Imagen 23 de Fotos adicionales"
+      },
+      {
+        "src": "assets/villa-ohasis/album-071.jpeg",
+        "alt": "Playa de Amadores. A 1,5 km de la villa OHASIS."
+      },
+      {
+        "src": "assets/villa-ohasis/album-072.jpeg",
+        "alt": "Imagen 24 de Fotos adicionales"
       }
     ],
     "booking": "https://www.airbnb.es/rooms/1289728722092806877",
