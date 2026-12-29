@@ -7,8 +7,8 @@
   <meta name="description" content="Vista previa de Alojamientos Ohasis, un catálogo de alojamientos vacacionales en Gran Canaria.">
   <title>Alojamientos Ohasis</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=5">
-  <script src="app.js?v=5" defer></script>
+  <link rel="stylesheet" href="app.css?v=6">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -28,11 +28,11 @@
       </div>
       <div class="collection">
         <div class="track" id="track" role="group" aria-label="Selector de alojamientos">
-          <button type="button" class="card villa" data-slug="villa-la-calma" data-slot="0" aria-current="true" aria-label="Ver ficha de Villa La Calma">
-            <span class="card-photo"><img src="assets/villa-la-calma.jpg" width="1000" height="1250" fetchpriority="high" alt=""></span>
+          <button type="button" class="card villa" data-slug="villa-ohasis" data-slot="0" aria-current="true" aria-label="Ver ficha de Villa Ohasis">
+            <span class="card-photo"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c71d2e6-135d-4975-9a44-19cdb08fdf36.jpeg?im_w=960" width="1000" height="1250" fetchpriority="high" alt=""></span>
             <span class="card-caption">
-              <span class="card-name">Villa La Calma</span>
-              <span class="card-place">Villa · Tauro</span>
+              <span class="card-name">Villa Ohasis</span>
+              <span class="card-place">Villa · Motor Grande</span>
             </span>
           </button>
           <button type="button" class="card mar" data-slug="terraza-del-mar" data-slot="1" aria-label="Seleccionar Terraza del Mar">
@@ -46,29 +46,33 @@
 
         <div class="selection-controls">
           <button type="button" id="prev" aria-label="Alojamiento anterior"><span class="chevron left" aria-hidden="true"></span></button>
-          <a class="primary" id="view-property" href="#alojamiento/villa-la-calma" aria-label="Ver alojamiento: Villa La Calma">Ver alojamiento</a>
+          <a class="primary" id="view-property" href="#alojamiento/villa-ohasis" aria-label="Ver alojamiento: Villa Ohasis">Ver alojamiento</a>
           <button type="button" id="next" aria-label="Alojamiento siguiente"><span class="chevron" aria-hidden="true"></span></button>
         </div>
-        <p class="sr-only" id="selection-status" role="status">Villa La Calma seleccionado</p>
+        <p class="sr-only" id="selection-status" role="status">Villa Ohasis seleccionado</p>
       </div>
     </section>
 
     <section class="detail" id="detail" aria-labelledby="detail-title" hidden>
       <a class="back" href="#"><span class="chevron left" aria-hidden="true"></span> Alojamientos</a>
       <article class="property">
-        <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
+        <div class="property-media">
+          <img class="detail-image" id="detail-image" width="1000" height="1250" alt="">
+          <div class="photo-strip" id="photo-strip" role="group" aria-label="Galería de fotografías" hidden></div>
+        </div>
         <div class="property-copy">
           <p class="label" id="detail-place"></p>
           <h1 id="detail-title" tabindex="-1"></h1>
           <p class="description" id="detail-description"></p>
           <h2>El espacio</h2>
           <ul class="features" id="detail-features"></ul>
-          <p class="detail-note">Ficha de muestra. Las características ilustran cómo se presentará cada alojamiento.</p>
+          <p class="detail-note" id="detail-note"></p>
+          <a class="primary booking-link" id="booking-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Consultar disponibilidad en Airbnb</a>
         </div>
       </article>
     </section>
   </main>
 
-  <footer class="footer">Prototipo · Alojamientos y fotografías de muestra</footer>
+  <footer class="footer">Vista previa · El segundo alojamiento sigue siendo de muestra.</footer>
 </body>
 </html>

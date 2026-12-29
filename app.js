@@ -1,10 +1,72 @@
 const properties = {
-  "villa-la-calma": {
-    place: "Villa · Tauro",
-    title: "Villa La Calma",
-    description: "Una villa abierta a la luz del sur. Desde el salón se sale a una terraza junto a la piscina, con el paisaje volcánico al fondo.",
-    features: ["Piscina privada", "Terraza al aire libre", "Salón con salida al exterior"],
-    alt: "Piscina turquesa y terraza de una villa junto al paisaje volcánico"
+  "villa-ohasis": {
+    "place": "Villa · Motor Grande, Gran Canaria",
+    "title": "Villa Ohasis",
+    "description": "Un refugio privado en el sur de Gran Canaria, pensado para disfrutar del sol y la tranquilidad. La villa ofrece amplias áreas exteriores para descansar, comer al aire libre y disfrutar de la piscina, a 1,5 km de la playa de Amadores y a 500 m del campo de golf. Una escapada ideal para compartir en familia o con amigos.",
+    "features": [
+      "Hasta 6 huéspedes · 3 dormitorios · 4 camas · 3 baños completos",
+      "Piscina privada con climatización opcional",
+      "Más de 300 m² de terrazas, jardín y solárium",
+      "Comedor y salón exteriores con pérgolas bioclimáticas",
+      "Dormitorios con aire acondicionado, televisión y armarios empotrados",
+      "Cocina equipada, wifi y lavadora",
+      "Aparcamiento gratuito en la calle",
+      "Llegada autónoma con caja de seguridad para llaves",
+      "Entrada desde las 15:00 · Salida antes de las 11:00"
+    ],
+    "alt": "Villa Ohasis y su piscina al anochecer",
+    "photos": [
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c71d2e6-135d-4975-9a44-19cdb08fdf36.jpeg?im_w=960",
+        "alt": "Villa Ohasis y su piscina al anochecer"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/d3096cdb-9ef2-438b-8327-93abcc38f0a9.jpeg?im_w=720",
+        "alt": "Piscina y porche exterior"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/e002f831-9660-4423-b1ca-ad22f7118c12.jpeg?im_w=720",
+        "alt": "Salón de la villa"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-1289728722092806877/original/4fdb166b-b4b5-427e-a945-23ddd0d722db.png?im_w=720",
+        "alt": "Salón exterior con pérgola"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/b6f8c8ff-7df8-4a63-9ba0-e16b7de06903.jpeg?im_w=720",
+        "alt": "Exterior de la villa al atardecer"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/7c04c65b-2af5-4fd5-8563-4ad52151f90e.jpeg?im_w=960",
+        "alt": "Cocina equipada"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/3200b0b6-fb0d-4c9f-8327-de726d1ba527.jpeg?im_w=960",
+        "alt": "Dormitorio con cama doble"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/a857921f-27e3-47c2-aefd-78dca5d6f12e.jpeg?im_w=960",
+        "alt": "Dormitorio en suite"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/65b07ffd-ecd8-47f3-8baf-32f5a71a7ccb.jpeg?im_w=960",
+        "alt": "Dormitorio con dos camas individuales"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289722356005027269/original/d0f6a64e-cd2d-4987-93fa-3c5460a0dfa3.jpeg?im_w=960",
+        "alt": "Baño de la villa"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI4OTcyODcyMjA5MjgwNjg3Nw%3D%3D/original/418259d0-9c72-4cb0-973a-e6162b9cff94.jpeg?im_w=960",
+        "alt": "Terraza"
+      },
+      {
+        "src": "https://a0.muscache.com/im/pictures/miso/Hosting-1289728722092806877/original/cdb8bfa8-22e6-4014-bb3a-b50def7afe33.jpeg?im_w=960",
+        "alt": "Piscina y terraza"
+      }
+    ],
+    "booking": "https://www.airbnb.es/rooms/1289728722092806877",
+    "note": "Extras: climatización de piscina, 35 €/día; uso de parrilla, 45 €/día. Registro turístico: VV-35-1-0024035. Consultar condiciones, precio y disponibilidad en Airbnb. El anuncio indica que no dispone de detectores de humo ni de monóxido de carbono."
   },
   "terraza-del-mar": {
     place: "Apartamento · Puerto de Mogán",
@@ -20,6 +82,9 @@ const detail = document.querySelector("#detail");
 const detailTitle = document.querySelector("#detail-title");
 const detailImage = document.querySelector("#detail-image");
 const detailFeatures = document.querySelector("#detail-features");
+const photoStrip = document.querySelector("#photo-strip");
+const detailNote = document.querySelector("#detail-note");
+const bookingLink = document.querySelector("#booking-link");
 const track = document.querySelector("#track");
 const cards = [...track.querySelectorAll(".card")];
 const viewProperty = document.querySelector("#view-property");
@@ -200,6 +265,32 @@ function renderPage() {
     returnCard = cards.find(card => card.dataset.slug === slug);
     detailImage.src = returnCard.querySelector("img").src;
     detailImage.alt = property.alt;
+    detailNote.textContent = property.note || "Ficha de muestra. Las características ilustran cómo se presentará cada alojamiento.";
+    bookingLink.hidden = !property.booking;
+    bookingLink.href = property.booking || "#";
+    photoStrip.hidden = !property.photos?.length;
+    photoStrip.replaceChildren();
+    if (property.photos?.length) {
+      function selectPhoto(index) {
+        const photo = property.photos[index];
+        detailImage.src = photo.src;
+        detailImage.alt = photo.alt;
+        [...photoStrip.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+      }
+      property.photos.forEach((photo, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", photo.alt);
+        const image = document.createElement("img");
+        image.src = photo.src.replace(/im_w=\d+/, "im_w=320");
+        image.alt = "";
+        image.loading = "lazy";
+        button.append(image);
+        button.addEventListener("click", () => selectPhoto(index));
+        photoStrip.append(button);
+      });
+      selectPhoto(0);
+    }
     detailFeatures.replaceChildren(...property.features.map(feature => {
       const item = document.createElement("li");
       item.textContent = feature;
