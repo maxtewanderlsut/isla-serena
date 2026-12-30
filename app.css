@@ -208,7 +208,7 @@ h1 em { color: var(--accent); font-weight: inherit; }
 
 /* Villa Ohasis: a compact, responsive photo gallery. */
 .property-media { min-width: 0; align-self: start; }
-.property-media:has(.photo-strip:not([hidden])) .detail-image { aspect-ratio: 4 / 3; object-fit: contain; background: #e8e8df; }
+.property-media:has(.photo-strip:not([hidden])) .detail-image { aspect-ratio: auto; height: auto; max-height: none; object-fit: contain; background: transparent; }
 .photo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 9px 3px 6px; scroll-snap-type: x proximity; }
 .photo-strip button { flex: 0 0 76px; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 10px; background: transparent; overflow: hidden; cursor: pointer; scroll-snap-align: start; }
 .photo-strip button[aria-pressed="true"] { border-color: var(--accent); }
@@ -220,26 +220,25 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .photo-open:disabled { cursor: default; }
 .photo-open-label { position: absolute; bottom: 12px; right: 12px; border-radius: 20px; padding: 9px 13px; font-size: .78rem; font-weight: 650; color: white; background: rgb(26 36 29 / .86); }
 body.viewer-open { overflow: hidden; }
-.photo-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: 0; color: white; background: #151817; overflow: hidden; }
-.photo-viewer::backdrop { background: #151817; }
-.viewer-layout { height: 100%; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
-.viewer-header { display: flex; align-items: center; justify-content: space-between; padding-inline: 8px; min-height: 48px; }
+/* The frame follows the selected photo, rather than a fixed portrait or landscape crop. */
+.photo-viewer { --photo-ratio: 1.333333; position: fixed; inset: 0; width: min(calc(100vw - 24px), calc((100dvh - 122px) * var(--photo-ratio))); max-width: none; height: fit-content; max-height: calc(100dvh - 24px); margin: auto; border: 0; border-radius: 16px; padding: 0; color: white; background: #151817; overflow: auto; box-shadow: 0 16px 70px #0008; }
+.photo-viewer::backdrop { background: rgb(12 15 13 / .91); }
+.viewer-layout { display: grid; grid-template-rows: auto auto auto; width: 100%; }
+.viewer-header { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; min-height: 48px; }
 #viewer-counter { font-size: .88rem; font-variant-numeric: tabular-nums; }
 .viewer-close, .viewer-arrow { display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .25); width: 44px; height: 44px; border-radius: 50%; color: white; background: rgb(30 34 31 / .8); cursor: pointer; font-size: 30px; line-height: 1; padding: 0 0 4px; }
-.viewer-stage { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; min-height: 0; }
-#viewer-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; user-select: none; }
-.viewer-caption { text-align: center; min-height: 22px; margin: 0; color: #e3e3de; font-size: .88rem; }
-@media (max-width: 600px) {
-  .viewer-stage { position: relative; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
-  .viewer-stage img { grid-area: 1 / 1; }
-  .viewer-arrow { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); }
-  .viewer-prev { left: 2px; }
-  .viewer-next { right: 2px; }
+.viewer-stage { position: relative; width: 100%; aspect-ratio: var(--photo-ratio); display: grid; place-items: center; overflow: hidden; }
+#viewer-image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; user-select: none; }
+.viewer-arrow { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); }
+.viewer-prev { left: 8px; }
+.viewer-next { right: 8px; }
+.viewer-caption { text-align: center; min-height: 30px; padding: 8px 12px; margin: 0; color: #e3e3de; font-size: .88rem; overflow-wrap: anywhere; }
+@media (min-width: 650px) {
+  .photo-open { max-width: min(100%, calc(650px * var(--photo-ratio, 1.333333))); margin-inline: auto; }
 }
-
 /* The attic is ready for its own photographs, never a fictitious image. */
 .photo-placeholder { display: grid; place-items: center; padding: 14px; background: #e6e2d8; color: #5e655a; text-align: center; font-size: clamp(.72rem, 3cqw, .95rem); font-weight: 500; }
-.card.attic .card-name { font-size: clamp(.83rem, 4.1cqw, 1.65rem); line-height: 1.09; }
+
 .track { margin-bottom: max(47px, calc(87px - min(4.5cqw, 37.8px))); }
 .description { white-space: pre-line; }
 .detail-placeholder { aspect-ratio: 4 / 3; border-radius: 24px; min-height: 180px; }

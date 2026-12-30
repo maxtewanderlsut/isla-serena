@@ -1,6 +1,6 @@
 const properties = {
   "villa-ohasis": {
-    "place": "Villa · Motor Grande, Gran Canaria",
+    "place": "Villa · Tauro Golf, Gran Canaria",
     "title": "Villa Ohasis",
     "description": "Un refugio privado en el sur de Gran Canaria, pensado para disfrutar del sol y la tranquilidad. La villa ofrece amplias áreas exteriores para descansar, comer al aire libre y disfrutar de la piscina, a 1,5 km de la playa de Amadores y a 500 m del campo de golf. Una escapada ideal para compartir en familia o con amigos.",
     "features": [
@@ -309,7 +309,8 @@ const properties = {
     "note": "Extras: climatización de piscina, 35 €/día; uso de parrilla, 45 €/día. Registro turístico: VV-35-1-0024035. Consultar condiciones, precio y disponibilidad en Airbnb. El anuncio indica que no dispone de detectores de humo ni de monóxido de carbono."
   },
   "atico-vecindario": {
-    place: "Ático · Vecindario, Gran Canaria",
+    place: "Apartamento · Vecindario, Gran Canaria",
+    cardTitle: "Ático Ohasis",
     title: "Moderno Ático en el Centro de Vecindario",
     description: "Disfruta de una experiencia muy confortable en este céntrico, luminoso y moderno alojamiento con ascensor y todas las comodidades.\nMuy céntrico, a 150 metros de la avenida principal de la ciudad, a 15 min caminando del Centro Comercial más grande de la ciudad.\nCocina totalmente amueblada con isla, nevera, congelador, lavavajillas, horno, vitro, cafetera, etc.\nSalón con television, y escritorio de estudio.\nCuarto de lavado con lavadora y secadora.\nTerraza con barbacoa.\nInternet por fibra.",
     features: [],
@@ -424,17 +425,25 @@ const viewerCaption = document.querySelector("#viewer-caption");
 let galleryPhotos = [];
 let galleryIndex = 0;
 let viewerTouch;
+function fitPhoto(image, container) {
+  if (!image.complete || !image.naturalWidth || !image.naturalHeight) return;
+  container.style.setProperty("--photo-ratio", image.naturalWidth / image.naturalHeight);
+}
+detailImage.addEventListener("load", () => fitPhoto(detailImage, photoOpen));
+viewerImage.addEventListener("load", () => fitPhoto(viewerImage, photoViewer));
 function selectPhoto(index) {
   if (!galleryPhotos.length) return;
   galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
   const photo = galleryPhotos[galleryIndex];
   detailImage.src = photo.src;
   detailImage.alt = photo.alt;
+  fitPhoto(detailImage, photoOpen);
   photoOpen.setAttribute("aria-label", "Abrir foto completa: " + photo.alt);
   [...photoStrip.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === galleryIndex)));
   if (photoViewer.open) {
     viewerImage.src = photo.src;
     viewerImage.alt = photo.alt;
+    fitPhoto(viewerImage, photoViewer);
     viewerCounter.textContent = (galleryIndex + 1) + " / " + galleryPhotos.length;
     viewerCaption.textContent = photo.alt;
   }
@@ -548,7 +557,7 @@ function setSelection(turn) {
   selectedTurn = turn;
   if (selected === previousSelection) return;
   const slug = cards[selected].dataset.slug;
-  const title = properties[slug].title;
+  const title = properties[slug].cardTitle || properties[slug].title;
 
   cards.forEach((card, cardIndex) => {
     const active = cardIndex === selected;
@@ -557,7 +566,7 @@ function setSelection(turn) {
     } else {
       card.removeAttribute("aria-current");
     }
-    const cardTitle = properties[card.dataset.slug].title;
+    const cardTitle = properties[card.dataset.slug].cardTitle || properties[card.dataset.slug].title;
     card.setAttribute("aria-label", active ? `Ver ficha de ${cardTitle}` : `Seleccionar ${cardTitle}`);
   });
 
