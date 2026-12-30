@@ -313,7 +313,97 @@ const properties = {
     title: "Moderno Ático en el Centro de Vecindario",
     description: "Disfruta de una experiencia muy confortable en este céntrico, luminoso y moderno alojamiento con ascensor y todas las comodidades.\nMuy céntrico, a 150 metros de la avenida principal de la ciudad, a 15 min caminando del Centro Comercial más grande de la ciudad.\nCocina totalmente amueblada con isla, nevera, congelador, lavavajillas, horno, vitro, cafetera, etc.\nSalón con television, y escritorio de estudio.\nCuarto de lavado con lavadora y secadora.\nTerraza con barbacoa.\nInternet por fibra.",
     features: [],
-    alt: ""
+    alt: "Cocina con isla y salón luminoso",
+    photos: [
+      {
+        "src": "assets/atico-vecindario/IMG_0188.jpeg",
+        "alt": "Cocina con isla y salón luminoso"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0173.jpeg",
+        "alt": "Cocina con isla y ventanas"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0175.jpeg",
+        "alt": "Isla y electrodomésticos"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0180.jpeg",
+        "alt": "Cocina equipada y fregadero"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0181.jpeg",
+        "alt": "Isla de cocina vista desde el horno"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0168.jpeg",
+        "alt": "Salón con sofá y ventanales"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0174.jpeg",
+        "alt": "Vista general del salón y la cocina"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0185.jpeg",
+        "alt": "Salón y televisión"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0183.jpeg",
+        "alt": "Salón desde la zona de estudio"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0184.jpeg",
+        "alt": "Salón y escritorio"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0192.jpeg",
+        "alt": "Zona de descanso y escritorio"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0193.jpeg",
+        "alt": "Escritorio con salida a la terraza"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0170.jpeg",
+        "alt": "Dormitorio con cama doble y armario"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0177.jpeg",
+        "alt": "Dormitorio con ventanales"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0176.jpeg",
+        "alt": "Dormitorio desde la entrada"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0179.jpeg",
+        "alt": "Dormitorio y vistas"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0190.jpeg",
+        "alt": "Baño con ducha"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0191.jpeg",
+        "alt": "Baño con lavabo doble"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0208.jpeg",
+        "alt": "Cuarto de lavado equipado"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0189.jpeg",
+        "alt": "Rincón de descanso"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0166.jpeg",
+        "alt": "Terraza con acceso al salón"
+      },
+      {
+        "src": "assets/atico-vecindario/IMG_0164.jpeg",
+        "alt": "Terraza con barbacoa"
+      }
+    ]
   }
 };
 
@@ -558,6 +648,7 @@ function renderPage() {
     home.hidden = true;
     detail.hidden = false;
     detailTitle.textContent = property.title;
+    photoViewer.setAttribute('aria-label', 'Galería de fotografías de ' + property.title);
     document.querySelector("#detail-place").textContent = property.place;
     document.querySelector("#detail-description").textContent = property.description;
     returnCard = cards.find(card => card.dataset.slug === slug);
