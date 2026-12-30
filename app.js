@@ -18,35 +18,35 @@ const properties = {
     "photos": [
       {
         "src": "assets/villa-ohasis/01.jpeg",
-        "alt": "Villa Ohasis y su piscina al anochecer"
+        "alt": "Piscina"
       },
       {
         "src": "assets/villa-ohasis/album-001.jpeg",
-        "alt": "Imagen 1 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-002.jpeg",
-        "alt": "Imagen 2 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/04.jpeg",
-        "alt": "Imagen 3 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-004.jpeg",
-        "alt": "Imagen 4 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-005.jpeg",
-        "alt": "Imagen 5 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-006.jpeg",
-        "alt": "Imagen 6 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-007.jpeg",
-        "alt": "Imagen 7 de Salón"
+        "alt": "Salón"
       },
       {
         "src": "assets/villa-ohasis/album-008.jpeg",
@@ -54,7 +54,7 @@ const properties = {
       },
       {
         "src": "assets/villa-ohasis/06.jpeg",
-        "alt": "Imagen 1 de Cocina completa"
+        "alt": "Cocina"
       },
       {
         "src": "assets/villa-ohasis/album-010.jpeg",
@@ -62,175 +62,171 @@ const properties = {
       },
       {
         "src": "assets/villa-ohasis/album-011.jpeg",
-        "alt": "Imagen 3 de Cocina completa"
+        "alt": "Cocina"
       },
       {
         "src": "assets/villa-ohasis/07.jpeg",
-        "alt": "Dormitorio 2"
+        "alt": "Dormitorio secundario"
       },
       {
         "src": "assets/villa-ohasis/album-013.jpeg",
-        "alt": "Dormitorio suite"
+        "alt": "Dormitorio en suite"
       },
       {
         "src": "assets/villa-ohasis/08.jpeg",
-        "alt": "Dormitorio suite"
+        "alt": "Dormitorio en suite"
       },
       {
         "src": "assets/villa-ohasis/album-015.jpeg",
-        "alt": "Dormitorio suite"
+        "alt": "Dormitorio en suite"
       },
       {
         "src": "assets/villa-ohasis/album-016.jpeg",
-        "alt": "Imagen 4 de Dormitorio 2"
+        "alt": "Dormitorio en suite"
       },
       {
         "src": "assets/villa-ohasis/album-017.jpeg",
-        "alt": "Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/09.jpeg",
-        "alt": "Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/album-019.jpeg",
-        "alt": "Dormitorio 3"
-      },
-      {
-        "src": "assets/villa-ohasis/album-020.jpeg",
-        "alt": "Imagen 4 de Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/album-021.jpeg",
-        "alt": "Imagen 5 de Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/album-022.jpeg",
-        "alt": "Imagen 6 de Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/album-023.jpeg",
-        "alt": "Imagen 7 de Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/album-024.jpeg",
-        "alt": "Imagen 8 de Dormitorio 3"
+        "alt": "Dormitorio con dos camas individuales"
       },
       {
         "src": "assets/villa-ohasis/10.jpeg",
-        "alt": "Baño dormitorio 2 y 3"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-026.jpeg",
-        "alt": "Baño dormitorio 2 y 3"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-027.jpeg",
-        "alt": "Baño dormitorio suite"
+        "alt": "Baño en suite"
       },
       {
         "src": "assets/villa-ohasis/album-028.jpeg",
-        "alt": "Baño planta baja"
+        "alt": "Baño de planta baja"
       },
       {
         "src": "assets/villa-ohasis/album-029.jpeg",
-        "alt": "Imagen 2 de Baño completo 2"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-030.jpeg",
-        "alt": "Baño dentro de la habitación principal con bañera"
+        "alt": "Baño en suite"
       },
       {
         "src": "assets/villa-ohasis/album-031.jpeg",
-        "alt": "Baño dormitorio 2 y 3"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-032.jpeg",
-        "alt": "Imagen 2 de Baño completo 3"
+        "alt": "Baño con ducha"
       },
       {
         "src": "assets/villa-ohasis/album-033.jpeg",
-        "alt": "Imagen 3 de Baño completo 3"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-035.jpeg",
-        "alt": "Imagen 2 de Patio trasero"
+        "alt": "Patio trasero"
       },
       {
         "src": "assets/villa-ohasis/album-036.jpeg",
-        "alt": "Imagen 3 de Patio trasero"
+        "alt": "Patio trasero"
       },
       {
         "src": "assets/villa-ohasis/album-037.jpeg",
-        "alt": "Imagen 4 de Patio trasero"
+        "alt": "Patio trasero"
       },
       {
         "src": "assets/villa-ohasis/album-038.jpeg",
-        "alt": "Jardín en la parte trasera con vistas a las montañas, buen lugar para  leer, descansar, tomar el sol , relajarse…"
+        "alt": "Jardín trasero"
       },
       {
         "src": "assets/villa-ohasis/album-039.jpeg",
-        "alt": "Imagen 6 de Patio trasero"
+        "alt": "Patio trasero"
       },
       {
         "src": "assets/villa-ohasis/album-040.jpeg",
-        "alt": "Imagen 1 de Balcón"
+        "alt": "Balcón"
       },
       {
         "src": "assets/villa-ohasis/11.jpeg",
-        "alt": "Imagen 1 de Terraza"
+        "alt": "Terraza"
       },
       {
         "src": "assets/villa-ohasis/03.jpeg",
-        "alt": "Imagen 2 de Terraza"
+        "alt": "Terraza"
       },
       {
         "src": "assets/villa-ohasis/album-043.jpeg",
-        "alt": "Imagen 3 de Terraza"
+        "alt": "Terraza"
       },
       {
         "src": "assets/villa-ohasis/album-044.jpeg",
-        "alt": "Imagen 3 de Piscina"
+        "alt": "Piscina"
       },
       {
         "src": "assets/villa-ohasis/12.jpeg",
-        "alt": "Piscina - Terraza"
+        "alt": "Piscina y terraza"
       },
       {
         "src": "assets/villa-ohasis/album-046.jpeg",
-        "alt": "Piscina climatizada"
+        "alt": "Piscina"
       },
       {
         "src": "assets/villa-ohasis/05.jpeg",
-        "alt": "Imagen 4 de Piscina"
+        "alt": "Piscina"
       },
       {
         "src": "assets/villa-ohasis/02.jpeg",
-        "alt": "Imagen 5 de Piscina"
+        "alt": "Piscina"
       },
       {
         "src": "assets/villa-ohasis/album-049.jpeg",
-        "alt": "Terraza Piscina"
+        "alt": "Terraza de la piscina"
       },
       {
         "src": "assets/villa-ohasis/album-050.jpeg",
-        "alt": "Jardin trasero"
+        "alt": "Jardín trasero"
       },
       {
         "src": "assets/villa-ohasis/album-051.jpeg",
-        "alt": "Salón de exterior"
+        "alt": "Salón exterior"
       },
       {
         "src": "assets/villa-ohasis/album-052.jpeg",
-        "alt": "Terraza de piscina"
+        "alt": "Terraza de la piscina"
       },
       {
         "src": "assets/villa-ohasis/album-053.jpeg",
-        "alt": "Terraza de piscina"
+        "alt": "Terraza de la piscina"
       },
       {
         "src": "assets/villa-ohasis/album-054.jpeg",
-        "alt": "Terraza de piscina"
+        "alt": "Terraza de la piscina"
       },
       {
         "src": "assets/villa-ohasis/album-055.jpeg",
@@ -250,27 +246,27 @@ const properties = {
       },
       {
         "src": "assets/villa-ohasis/album-059.jpeg",
-        "alt": "Anfi Tauro Golf. A 500 m de la villa OHASIS"
+        "alt": "Anfi Tauro Golf"
       },
       {
         "src": "assets/villa-ohasis/album-060.jpeg",
-        "alt": "Playa de Amadores. A 1,5 km de la villa OHASIS."
+        "alt": "Playa de Amadores"
       },
       {
         "src": "assets/villa-ohasis/album-061.jpeg",
-        "alt": "Baño dormitorio suite"
+        "alt": "Baño en suite"
       },
       {
         "src": "assets/villa-ohasis/album-062.jpeg",
-        "alt": "Baño dormitorio suite"
+        "alt": "Baño en suite"
       },
       {
         "src": "assets/villa-ohasis/album-063.jpeg",
-        "alt": "Baño dormitorio 2 y 3"
+        "alt": "Baño compartido"
       },
       {
         "src": "assets/villa-ohasis/album-064.jpeg",
-        "alt": "Jardin trasero"
+        "alt": "Jardín trasero"
       },
       {
         "src": "assets/villa-ohasis/album-065.jpeg",
@@ -278,133 +274,130 @@ const properties = {
       },
       {
         "src": "assets/villa-ohasis/album-066.jpeg",
-        "alt": "Escalera distribuidor"
+        "alt": "Distribuidor"
       },
       {
         "src": "assets/villa-ohasis/album-067.jpeg",
-        "alt": "Anfi Tauro Golf. A 500 m de la villa OHASIS."
+        "alt": "Anfi Tauro Golf"
       },
       {
         "src": "assets/villa-ohasis/album-068.jpeg",
-        "alt": "Entrada vivienda"
-      },
-      {
-        "src": "assets/villa-ohasis/album-069.jpeg",
-        "alt": "Terraza piscina"
+        "alt": "Entrada de la villa"
       },
       {
         "src": "assets/villa-ohasis/album-070.jpeg",
-        "alt": "Imagen 23 de Fotos adicionales"
+        "alt": "Distribuidor"
       },
       {
         "src": "assets/villa-ohasis/album-071.jpeg",
-        "alt": "Playa de Amadores. A 1,5 km de la villa OHASIS."
+        "alt": "Playa de Amadores"
       },
       {
         "src": "assets/villa-ohasis/album-072.jpeg",
-        "alt": "Imagen 24 de Fotos adicionales"
+        "alt": "Escalera y distribuidor"
       }
     ],
     "booking": "https://www.airbnb.es/rooms/1289728722092806877",
     "note": "Extras: climatización de piscina, 35 €/día; uso de parrilla, 45 €/día. Registro turístico: VV-35-1-0024035. Consultar condiciones, precio y disponibilidad en Airbnb. El anuncio indica que no dispone de detectores de humo ni de monóxido de carbono."
   },
   "atico-vecindario": {
-    place: "Apartamento · Vecindario, Gran Canaria",
-    cardTitle: "Ático Ohasis",
-    title: "Moderno Ático en el Centro de Vecindario",
-    description: "Disfruta de una experiencia muy confortable en este céntrico, luminoso y moderno alojamiento con ascensor y todas las comodidades.\nMuy céntrico, a 150 metros de la avenida principal de la ciudad, a 15 min caminando del Centro Comercial más grande de la ciudad.\nCocina totalmente amueblada con isla, nevera, congelador, lavavajillas, horno, vitro, cafetera, etc.\nSalón con television, y escritorio de estudio.\nCuarto de lavado con lavadora y secadora.\nTerraza con barbacoa.\nInternet por fibra.",
-    features: [],
-    alt: "Cocina con isla y salón luminoso",
-    photos: [
+    "place": "Apartamento · Vecindario, Gran Canaria",
+    "cardTitle": "Ático Ohasis",
+    "title": "Moderno Ático en el Centro de Vecindario",
+    "description": "Disfruta de una experiencia muy confortable en este céntrico, luminoso y moderno alojamiento con ascensor y todas las comodidades.\nMuy céntrico, a 150 metros de la avenida principal de la ciudad, a 15 min caminando del Centro Comercial más grande de la ciudad.\nCocina totalmente amueblada con isla, nevera, congelador, lavavajillas, horno, vitro, cafetera, etc.\nSalón con television, y escritorio de estudio.\nCuarto de lavado con lavadora y secadora.\nTerraza con barbacoa.\nInternet por fibra.",
+    "features": [],
+    "alt": "Cocina con isla y salón luminoso",
+    "photos": [
       {
         "src": "assets/atico-vecindario/IMG_0188.jpeg",
-        "alt": "Cocina con isla y salón luminoso"
+        "alt": "Cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0173.jpeg",
-        "alt": "Cocina con isla y ventanas"
+        "alt": "Cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0175.jpeg",
-        "alt": "Isla y electrodomésticos"
+        "alt": "Cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0180.jpeg",
-        "alt": "Cocina equipada y fregadero"
+        "alt": "Cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0181.jpeg",
-        "alt": "Isla de cocina vista desde el horno"
+        "alt": "Cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0168.jpeg",
-        "alt": "Salón con sofá y ventanales"
+        "alt": "Salón"
       },
       {
         "src": "assets/atico-vecindario/IMG_0174.jpeg",
-        "alt": "Vista general del salón y la cocina"
+        "alt": "Salón y cocina"
       },
       {
         "src": "assets/atico-vecindario/IMG_0185.jpeg",
-        "alt": "Salón y televisión"
+        "alt": "Salón"
       },
       {
         "src": "assets/atico-vecindario/IMG_0183.jpeg",
-        "alt": "Salón desde la zona de estudio"
+        "alt": "Salón"
       },
       {
         "src": "assets/atico-vecindario/IMG_0184.jpeg",
-        "alt": "Salón y escritorio"
+        "alt": "Salón y zona de trabajo"
       },
       {
         "src": "assets/atico-vecindario/IMG_0192.jpeg",
-        "alt": "Zona de descanso y escritorio"
+        "alt": "Salón y zona de trabajo"
       },
       {
         "src": "assets/atico-vecindario/IMG_0193.jpeg",
-        "alt": "Escritorio con salida a la terraza"
+        "alt": "Zona de trabajo"
       },
       {
         "src": "assets/atico-vecindario/IMG_0170.jpeg",
-        "alt": "Dormitorio con cama doble y armario"
+        "alt": "Dormitorio"
       },
       {
         "src": "assets/atico-vecindario/IMG_0177.jpeg",
-        "alt": "Dormitorio con ventanales"
+        "alt": "Dormitorio"
       },
       {
         "src": "assets/atico-vecindario/IMG_0176.jpeg",
-        "alt": "Dormitorio desde la entrada"
+        "alt": "Dormitorio"
       },
       {
         "src": "assets/atico-vecindario/IMG_0179.jpeg",
-        "alt": "Dormitorio y vistas"
+        "alt": "Dormitorio"
       },
       {
         "src": "assets/atico-vecindario/IMG_0190.jpeg",
-        "alt": "Baño con ducha"
+        "alt": "Baño"
       },
       {
         "src": "assets/atico-vecindario/IMG_0191.jpeg",
-        "alt": "Baño con lavabo doble"
+        "alt": "Baño"
       },
       {
         "src": "assets/atico-vecindario/IMG_0208.jpeg",
-        "alt": "Cuarto de lavado equipado"
+        "alt": "Cuarto de lavado"
       },
       {
         "src": "assets/atico-vecindario/IMG_0189.jpeg",
-        "alt": "Rincón de descanso"
+        "alt": "Zona de descanso"
       },
       {
         "src": "assets/atico-vecindario/IMG_0166.jpeg",
-        "alt": "Terraza con acceso al salón"
+        "alt": "Terraza"
       },
       {
         "src": "assets/atico-vecindario/IMG_0164.jpeg",
         "alt": "Terraza con barbacoa"
       }
-    ]
+    ],
+    "tour": "https://tour.panoee.net/6b2c4065a42a9cacb43ef3aa/img_20261129_104520_00_050"
   }
 };
 
@@ -481,6 +474,23 @@ viewerImage.addEventListener("pointerup", event => {
 viewerImage.addEventListener("pointercancel", () => { viewerTouch = undefined; });
 const detailNote = document.querySelector("#detail-note");
 const bookingLink = document.querySelector("#booking-link");
+const tourOpen = document.querySelector("#tour-open");
+const tourViewer = document.querySelector("#tour-viewer");
+const tourFrame = document.querySelector("#tour-frame");
+const tourExternal = document.querySelector("#tour-external");
+let currentTour = "";
+tourOpen.addEventListener("click", () => {
+  if (!currentTour || tourViewer.open) return;
+  tourFrame.src = currentTour;
+  tourExternal.href = currentTour;
+  tourViewer.showModal();
+  document.body.classList.add("viewer-open");
+});
+document.querySelector("#tour-close").addEventListener("click", () => tourViewer.close());
+tourViewer.addEventListener("close", () => {
+  tourFrame.removeAttribute("src");
+  document.body.classList.remove("viewer-open");
+});
 const track = document.querySelector("#track");
 const cards = [...track.querySelectorAll(".card")];
 const viewProperty = document.querySelector("#view-property");
@@ -648,6 +658,7 @@ function finishDrag(event) {
 
 function renderPage() {
   if (photoViewer.open) photoViewer.close();
+  if (tourViewer.open) tourViewer.close();
   const match = /^#alojamiento\/([a-z-]+)$/.exec(window.location.hash);
   const slug = match?.[1];
   const property = Object.hasOwn(properties, slug) ? properties[slug] : undefined;
@@ -671,6 +682,8 @@ function renderPage() {
     detailNote.hidden = !property.note;
     bookingLink.hidden = !property.booking;
     bookingLink.href = property.booking || "#";
+    currentTour = property.tour || "";
+    tourOpen.hidden = !currentTour;
     galleryPhotos = property.photos || [];
     galleryIndex = 0;
     photoStrip.hidden = !galleryPhotos.length;

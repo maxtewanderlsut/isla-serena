@@ -7,8 +7,8 @@
   <meta name="description" content="Vista previa de Alojamientos Ohasis, un catálogo de alojamientos vacacionales en Gran Canaria.">
   <title>Alojamientos Ohasis</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="app.css?v=11">
-  <script src="app.js?v=11" defer></script>
+  <link rel="stylesheet" href="app.css?v=12">
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -63,6 +63,7 @@
           </button>
           <div class="detail-placeholder photo-placeholder" id="detail-placeholder" hidden><span>Fotografías próximamente</span></div>
           <div class="photo-strip" id="photo-strip" role="group" aria-label="Galería de fotografías" hidden></div>
+          <button type="button" class="primary tour-open" id="tour-open" hidden>Recorrido virtual 360°</button>
         </div>
         <div class="property-copy">
           <p class="label" id="detail-place"></p>
@@ -89,6 +90,16 @@
         <button class="viewer-arrow viewer-next" id="viewer-next" type="button" aria-label="Foto siguiente">›</button>
       </div>
       <p class="viewer-caption" id="viewer-caption"></p>
+    </div>
+  </dialog>
+  <dialog class="tour-viewer" id="tour-viewer" aria-labelledby="tour-title">
+    <div class="tour-layout">
+      <header class="tour-header">
+        <h2 id="tour-title">Recorrido virtual 360°</h2>
+        <button class="viewer-close" id="tour-close" type="button" aria-label="Cerrar recorrido virtual" autofocus>×</button>
+      </header>
+      <iframe id="tour-frame" title="Recorrido virtual 360° de Ático Ohasis" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a id="tour-external" href="#" target="_blank" rel="noopener noreferrer">Abrir en una pestaña nueva</a>
     </div>
   </dialog>
   <footer class="footer">Alojamientos Ohasis · Gran Canaria</footer>

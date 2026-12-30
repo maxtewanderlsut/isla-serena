@@ -242,3 +242,18 @@ body.viewer-open { overflow: hidden; }
 .track { margin-bottom: max(47px, calc(87px - min(4.5cqw, 37.8px))); }
 .description { white-space: pre-line; }
 .detail-placeholder { aspect-ratio: 4 / 3; border-radius: 24px; min-height: 180px; }
+
+/* On-demand embedded 360° experience. */
+.tour-open { border: 0; cursor: pointer; margin: 14px auto 0; width: 100%; }
+.tour-viewer { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; border-radius: 16px; width: min(96vw, 1280px); height: min(92dvh, 900px); max-width: none; max-height: none; background: #151817; color: white; overflow: hidden; box-shadow: 0 16px 70px #0008; }
+.tour-viewer::backdrop { background: rgb(12 15 13 / .91); }
+.tour-layout { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.tour-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; }
+.tour-header h2 { font: 500 1rem/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; }
+#tour-frame { display: block; width: 100%; height: 100%; border: 0; background: #151817; }
+#tour-external { padding: 10px; text-align: center; font-size: .82rem; color: #fff; }
+@media (max-width: 600px) {
+  .tour-viewer { width: 100%; height: 100dvh; border-radius: 0; }
+  .tour-header { padding-top: max(6px, env(safe-area-inset-top)); }
+  #tour-external { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+}
